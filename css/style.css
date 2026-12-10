@@ -389,3 +389,24 @@ html[dir="rtl"] .hs-1 .hero-art img { transform: none; }
 .prod-thumb { flex: 0 0 72px; width: 72px; height: 72px; border: 1px solid var(--line); border-radius: 10px; padding: 4px; background: #fff; cursor: pointer; }
 .prod-thumb:hover, .prod-thumb.active { border-color: var(--ink); }
 .prod-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 0; }
+
+
+/* Compact product browsing and quick cart access on phones */
+.cart-float { display: none; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { padding: 8px; border-radius: 16px; gap: 6px; }
+  .card-media { margin-bottom: 1px; }
+  .card-img { border-radius: 12px; }
+  .card-brand { font-size: .75rem; }
+  .card-name { font-size: .9rem; line-height: 1.25; min-height: 2.5em; }
+  .card-rating { gap: 4px; font-size: .75rem; }
+  .card-rating small { font-size: .65rem; }
+  .card-quantity { font-size: .68rem; padding: 3px 7px; }
+  .price.has { font-size: .9rem; padding: 4px 8px; }
+  .card-fav { width: 32px; height: 32px; top: 6px; inset-inline-end: 6px; }
+  .card-media .add { width: 38px; height: 38px; right: 6px; bottom: 6px; }
+  html[dir=rtl] .card-media .add { right: auto; left: 6px; }
+  .cart-float { position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); z-index: 70; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 6px 18px rgba(16,48,45,.28); }
+  .cart-float:hover { background: var(--teal); color: #fff; }
+}
