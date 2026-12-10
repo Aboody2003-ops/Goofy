@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/goofy-dog.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
@@ -51,14 +51,15 @@
         '<div class="thumb">' + S.photo(p) + '</div>' +
         '<div class="info"><a href="product.html?id=' + encodeURIComponent(p.id) + '"><b>' + S.esc(pname) + '</b></a>' +
           '<div class="muted" style="font-size:.9rem">' + S.esc([p.brand, S.loc(p, "size")].filter(Boolean).join(" · ")) + '</div>' +
+          (p.stock ? "" : '<div class="notice" role="status">' + S.esc(T("cart.stock")) + '</div>') +
           '<button type="button" class="linkbtn" data-remove="' + S.esc(p.id) + '">' + S.esc(T("cart.remove")) + '</button></div>' +
-        '<div class="qty"><button type="button" data-dec="' + S.esc(p.id) + '" aria-label="' + S.esc(T("cart.dec", { n: pname })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-inc="' + S.esc(p.id) + '" aria-label="' + S.esc(T("cart.inc", { n: pname })) + '">+</button></div>' +
+        '<div class="qty"><button type="button" data-dec="' + S.esc(p.id) + '" aria-label="' + S.esc(T("cart.dec", { n: pname })) + '">&minus;</button><span>' + i.qty + '</span><button type="button" data-inc="' + S.esc(p.id) + '" aria-label="' + S.esc(T("cart.inc", { n: pname })) + '"' + (p.stock ? "" : " disabled") + '>+</button></div>' +
         '<b style="min-width:110px;text-align:end">' + S.esc(line) + '</b></div>';
     }).join("");
 
     var t = S.total();
     root.innerHTML = '<div class="cart-layout">' +
-      '<div class="cart-items">' + rows + '<div><a class="btn ghost small" href="shop.html">' + S.esc(T("cart.keep")) + '</a></div></div>' +
+      '<div class="cart-items">' + rows + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn ghost small" href="shop.html">' + S.esc(T("cart.keep")) + '</a><button type="button" class="btn ghost small" data-clear>' + S.esc(T("cart.clear")) + '</button></div></div>' +
       '<form class="summary form" id="order" novalidate>' +
         '<h2 style="font-size:1.6rem">' + S.esc(T("cart.send.h")) + '</h2>' +
         '<div class="sum-line"><span>' + S.esc(T("cart.total")) + '</span><span>' + S.esc(S.price(t.sum)) + '</span></div>' +
@@ -84,6 +85,7 @@
     var note = document.getElementById("o-note").value.trim();
     var err = document.getElementById("o-err");
     if (!name || !phone || !addr) { err.textContent = T("cart.err.fill"); return; }
+    if (S.cart().some(function (i) { var p = S.product(i.id); return !p || !p.stock; })) { err.textContent = T("cart.err.stock"); return; }
     if (!S.waReady()) { err.textContent = T("err.nowa"); return; }
     err.textContent = "";
 
@@ -100,9 +102,10 @@
   root.addEventListener("click", function (e) {
     var t = e.target;
     var id;
-    if ((id = t.getAttribute("data-inc"))) { var a = S.cart().filter(function (i) { return i.id === id; })[0]; S.setQty(id, Math.min(20, a.qty + 1)); }
-    else if ((id = t.getAttribute("data-dec"))) { var b = S.cart().filter(function (i) { return i.id === id; })[0]; S.setQty(id, b.qty - 1); }
+    if ((id = t.getAttribute("data-inc"))) { var a = S.cart().filter(function (i) { return i.id === id; })[0]; if (a && S.product(id).stock) S.setQty(id, Math.min(20, a.qty + 1)); }
+    else if ((id = t.getAttribute("data-dec"))) { var b = S.cart().filter(function (i) { return i.id === id; })[0]; if (b) S.setQty(id, b.qty - 1); }
     else if ((id = t.getAttribute("data-remove"))) { S.remove(id); }
+    else if (t.hasAttribute("data-clear")) { if (window.confirm(T("cart.clear.confirm"))) S.clear(); }
     else return;
   });
   document.addEventListener("goofy:cart", draw);

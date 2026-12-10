@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/goofy-dog.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
@@ -34,7 +34,7 @@
 <script>
 (function () {
   var S = window.Store, T = window.I18N.t;
-  var list = S.brands().filter(function (b) { return !!S.brandLogo(b.name); });
+  var list = S.brands();
   var el = document.getElementById("brands");
   if (!list.length) {
     el.outerHTML = '<div class="empty"><h2>' + S.esc(T("brands.soon")) + '</h2><p class="muted">' + S.esc(T("brands.soon.p")) + '</p>' +
@@ -55,10 +55,9 @@
     var parts = [];
     if (b.dogs) parts.push(T("brands.dogs", { n: b.dogs }));
     if (b.cats) parts.push(T("brands.cats", { n: b.cats }));
-    var countText = b.count ? I18N.products(b.count) + " · " + parts.join(I18N.isAr ? "، " : ", ") : T("brands.products.soon");
     return '<a class="brand-tile"' + anchor + ' href="' + S.brandUrl(b.name) + '">' + mark +
       '<span class="tile-name">' + S.esc(b.name) + '</span>' +
-      '<span class="tile-count">' + S.esc(countText) + '</span></a>';
+      '<span class="tile-count">' + S.esc(I18N.products(b.count) + " · " + parts.join(I18N.isAr ? "، " : ", ")) + '</span></a>';
   }).join("");
 
   var jump = document.getElementById("jump");

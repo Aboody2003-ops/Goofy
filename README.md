@@ -33,7 +33,7 @@ Every page has a language button at the top ("العربية" / "English"). Arab
 ## Before launch: things to do
 
 1. Open `js/config.js` and set `whatsapp` (digits only, for example `201001234567`), the currency, and the delivery and payment notes. Opening hours are set to "Every day, 2 PM to 10 PM". Also set the visit services and prices in `services` (prices show as "Price on request" until you enter a number), and check the three visit time slots.
-2. Open `js/products.js`, delete the 9 sample products (they have `sample: true`), and add your real ones by copying a product block.
+2. Open `js/products.js` and add your real products by copying a product block.
 3. Add product photos to `assets/products/` and write the file name in each product's `image` field.
 4. Fill in the `[BRACKETS]` in `about.html`, `faq.html` and `policies.html`.
 5. Fill in the `[AREAS WE COVER]` answer in `faq.html`. Have a vet review every product with `vetReview: true` (medicines, supplements, anything with a health claim), and confirm local rules about selling veterinary products and advertising. Have a professional check the policy pages.
@@ -68,4 +68,4 @@ Open `index.html` by double-clicking it. Everything works offline except the Goo
 - The product list is in a file, so only someone comfortable editing text should change it. If you prefer a dashboard for adding products, Shopify is the better choice.
 - Visit requests are not confirmed until you reply. The form has no calendar of free slots, so you check your own schedule before confirming.
 - Keep product photos small (under about 200 KB each) so the site stays fast and within Netlify's free plan.
-- Sample products, sample brands ("Sample Brand A/B/C"), sample prices and all `[BRACKETS]` are placeholders, not real information.
+- All `[BRACKETS]` are placeholders, not real information.
