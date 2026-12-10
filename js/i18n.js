@@ -95,6 +95,7 @@
     "home.bybrand": ["Brands", "الماركات"],
     "home.allbrands": ["See all brands", "عرض كل الماركات"],
     "home.visit.h": ["A vet visit at home", "زيارة طبيب بيطري إلى منزلك"],
+    "home.visit.cta": ["Book a Visit", "احجز زيارة"],
     "home.visit.p": ["Our veterinarians come to you. Choose a service and a time that suits you.", "أطباؤنا البيطريون يأتون إليك. اختر الخدمة والموعد المناسب لك."],
     "home.visit.btn": ["Book a visit", "احجز زيارة"],
     "home.popular": ["Popular right now", "الأكثر طلبًا الآن"],
