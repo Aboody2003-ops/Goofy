@@ -69,6 +69,9 @@
       '<a class="wa-float" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener" aria-label="' + e(T("wa.aria")) + '">' +
         '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.7a3.5 3.5 0 0 1-1.7-1.7l.7-.8-1-2z"/></svg>' +
         '<span>' + e(T("wa.label")) + '</span></a>' +
+      '<a class="cart-float" href="cart.html" aria-label="' + e(T("cart.aria")) + '">' +
+        '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>' +
+        '<span class="count" data-cart-count>0</span></a>' +
       '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
   }
 
